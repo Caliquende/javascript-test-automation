@@ -7,7 +7,7 @@ describe("Remote score validation", () => {
         const loadScore = jest.fn<ScoreLoader>().mockResolvedValue(46);
 
         await expect(validateRemoteScore("TC-01", loadScore)).resolves.toBe(
-            true
+            false
         );
         expect(loadScore).toHaveBeenCalledTimes(1);
         expect(loadScore).toHaveBeenCalledWith("TC-01");

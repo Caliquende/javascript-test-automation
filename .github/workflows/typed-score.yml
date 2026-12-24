@@ -28,5 +28,18 @@ jobs:
       - name: Typecheck
         run: npm run typecheck
 
+      - name: Prepare report directory
+        run: mkdir -p coverage
+
       - name: Run Jest
-        run: npm test -- --runInBand --verbose
+        id: jest
+        run: npm test -- --runInBand --verbose --json --outputFile=coverage/jest-results.json
+
+      - name: Upload Jest report
+        if: ${{ !cancelled() && (steps.jest.outcome == 'success' || steps.jest.outcome == 'failure') }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: typed-score-jest-report
+          path: typed-score/coverage/jest-results.json
+          retention-days: 7
+          if-no-files-found: error
