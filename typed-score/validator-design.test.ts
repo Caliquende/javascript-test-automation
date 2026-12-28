@@ -17,13 +17,13 @@ describe("Score validation", () => {
         }
     );
 
-    const invalidCases: (number | string)[] = [-1, 101, 3.5, "46"];
+    const invalidCases: (number | string)[] = [-1, 101, 3.5, "46", "a"];
 
     test.each(invalidCases)(
         "should reject invalid score %p",
         (input: number | string) => {
             expect(() => validateScore(input)).toThrow(InvalidScoreError);
-            expect(() => validateScore(input)).toThrow("Invalid score");
+            expect(() => validateScore(input)).toThrow(/^Invalid score$/);
         }
     );
 });
