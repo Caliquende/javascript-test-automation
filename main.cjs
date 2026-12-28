@@ -1,8 +1,8 @@
-const Counter = require("./counter.cjs");
+const Counter = require("./reporting/counter.cjs");
 
-const Formatter = require("./formatter.cjs");
+const Formatter = require("./reporting/formatter.cjs");
 
-const Report = require("./report.cjs");
+const Report = require("./reporting/report.cjs");
 
 const counter = new Counter();
 const formatter = new Formatter();
